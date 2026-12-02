@@ -1,0 +1,38 @@
+[package]
+name = "rocket-datacircle"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Rocket fairing, request guard and routes for Datacircle's open API. Find the best GTM APIs. No API key needed."
+license = "MIT"
+repository = "https://github.com/waynehamadi/rocket-datacircle"
+homepage = "https://datacircle.dev"
+readme = "README.md"
+keywords = ["rocket", "gtm", "api", "client", "datacircle"]
+categories = ["web-programming::http-server", "api-bindings"]
+exclude = [".github"]
+
+[features]
+default = ["rustls"]
+# The TLS of the calls to Datacircle's API, as reqwest's own features name them.
+rustls = ["reqwest/rustls"]
+native-tls = ["reqwest/native-tls"]
+
+[dependencies]
+bytes = "1"
+form_urlencoded = "1"
+# gzip: every reqwest client of the app asks for packed answers and unpacks them, as some pass 10 MB whole.
+reqwest = { version = "0.13", default-features = false, features = ["charset", "gzip", "http2", "system-proxy"] }
+rocket = { version = "0.5", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["time"] }
+
+[dev-dependencies]
+axum = { version = "0.8", features = ["tokio", "http1"] }
+flate2 = "1"
+rocket = { version = "0.5", features = ["json"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "time"] }
+
+[package.metadata.docs.rs]
+all-features = true
